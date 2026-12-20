@@ -197,3 +197,17 @@ def test_combining_filters():
     assert b"e" in b6
     assert b"f" in b6
     assert b"common" in b6
+
+
+def test_bloom_filter_equality_and_hashing():
+    b1 = BloomFilter.from_iterable([b"a", b"b"])
+    b2 = BloomFilter.from_iterable([b"b", b"a"])
+    b3 = BloomFilter.from_iterable([b"c"])
+
+    assert b1 == b2
+    assert hash(b1) == hash(b2)
+    assert len({b1, b2}) == 1
+    assert b1 != b3
+    assert b1 == int(b1)
+    assert b1 != True  # noqa: E712
+    assert b1 != "not a bloom"
