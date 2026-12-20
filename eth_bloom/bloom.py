@@ -38,6 +38,13 @@ class BloomFilter(numbers.Number):
     def __int__(self) -> int:
         return self.value
 
+    def __eq__(self, other: object) -> bool:
+        if isinstance(other, BloomFilter):
+            return self.value == other.value
+        if isinstance(other, int) and not isinstance(other, bool):
+            return self.value == other
+        return NotImplemented
+
     def __hash__(self) -> int:
         return hash(self.value)
 
